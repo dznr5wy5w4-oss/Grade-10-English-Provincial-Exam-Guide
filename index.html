@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NSE English 10 — Interactive Study Guide & Sample Exam</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--navy:#1e3a5f;--navy-light:#2c4f7c;--gold:#d4a017;--cream:#faf6ed;--paper:#fff;--ink:#1a1a1a;--muted:#6b7280;--border:#d8d4c8;--green:#2d6a4f;--green-light:#d8f3dc;--red:#b8312f;--red-light:#fde2e1;--yellow-light:#fff8dc}
+  body{font-family:Georgia,'Times New Roman',serif;background:var(--cream);color:var(--ink);line-height:1.6;min-height:100vh}
+  header{background:var(--navy);color:#fff;padding:28px 24px;border-bottom:4px solid var(--gold)}
+  header h1{font-size:1.9rem;margin-bottom:4px}
+  header p{opacity:.85;font-size:.95rem}
+  nav{background:var(--navy-light);display:flex;flex-wrap:wrap;border-bottom:2px solid var(--gold);position:sticky;top:0;z-index:50}
+  nav button{background:transparent;color:#fff;border:none;padding:14px 20px;cursor:pointer;font-family:inherit;font-size:.95rem;font-weight:600;border-right:1px solid rgba(255,255,255,.15);flex:1;min-width:120px}
+  nav button:hover{background:rgba(255,255,255,.12)}
+  nav button.active{background:var(--gold);color:var(--navy)}
+  main{max-width:950px;margin:0 auto;padding:28px 20px 60px}
+  .section{display:none}
+  .section.active{display:block;animation:fade .25s}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+  h2{color:var(--navy);font-size:1.6rem;margin-bottom:14px;border-bottom:2px solid var(--gold);padding-bottom:8px}
+  h3{color:var(--navy);font-size:1.2rem;margin:20px 0 8px}
+  h4{color:var(--navy-light);font-size:1.05rem;margin:14px 0 6px}
+  p{margin-bottom:10px}
+  .card{background:var(--paper);border:1px solid var(--border);border-radius:6px;padding:22px;margin-bottom:18px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .card-accent{border-left:5px solid var(--gold)}
+  .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+  .stat-box{background:var(--navy);color:#fff;padding:16px;border-radius:6px;text-align:center}
+  .stat-box .num{font-size:2rem;font-weight:bold;color:var(--gold);display:block}
+  .stat-box .lbl{font-size:.85rem;opacity:.9}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.92rem}
+  th{background:var(--navy);color:#fff;padding:10px;text-align:left}
+  td{padding:9px 10px;border-bottom:1px solid var(--border)}
+  tr:nth-child(even) td{background:#fafaf5}
+  ul,ol{margin:6px 0 12px 22px}
+  li{margin-bottom:4px}
+  .pill{display:inline-block;padding:2px 10px;border-radius:12px;font-size:.78rem;font-weight:600;margin-right:4px}
+  .pill-literal{background:#d1e7ff;color:#003a75}
+  .pill-nonliteral{background:#ffe6cc;color:#7a3f00}
+  .pill-analysis{background:#e8d5ff;color:#4a1d7a}
+  .tip{background:var(--yellow-light);border-left:4px solid var(--gold);padding:10px 14px;margin:8px 0;border-radius:0 4px 4px 0}
+  .tip strong{color:var(--navy)}
+  .device-box{background:#fff;border:1px solid var(--border);border-radius:4px;padding:12px}
+  .device-box .name{font-weight:bold;color:var(--navy)}
+  .device-box .def{font-size:.9rem;color:var(--muted);margin:4px 0}
+  .device-box .ex{font-size:.88rem;font-style:italic}
+  .question{background:#fff;border:1px solid var(--border);border-radius:6px;padding:18px;margin-bottom:14px}
+  .q-num{color:var(--gold);font-weight:bold}
+  .q-meta{font-size:.8rem;color:var(--muted);margin-bottom:8px}
+  .q-text{font-weight:600;margin:8px 0 12px;color:var(--navy)}
+  .options{list-style:none;margin:0}
+  .options li{padding:10px 14px;margin:6px 0;border:1px solid var(--border);border-radius:4px;cursor:pointer;background:#fafaf5}
+  .options li:hover{background:#f0ebd8;border-color:var(--gold)}
+  .options li.correct{background:var(--green-light);border-color:var(--green)}
+  .options li.incorrect{background:var(--red-light);border-color:var(--red)}
+  .options li.correct::after{content:" ✓";color:var(--green);font-weight:bold}
+  .options li.incorrect::after{content:" ✗";color:var(--red);font-weight:bold}
+  .feedback{margin-top:10px;padding:10px;border-radius:4px;font-size:.9rem;display:none}
+  .feedback.show{display:block}
+  .feedback.correct{background:var(--green-light);color:var(--green);border-left:3px solid var(--green)}
+  .feedback.incorrect{background:var(--red-light);color:var(--red);border-left:3px solid var(--red)}
+  button.primary{background:var(--navy);color:#fff;border:none;padding:10px 22px;border-radius:4px;cursor:pointer;font-family:inherit;font-size:.95rem;font-weight:600;margin:8px 4px}
+  button.primary:hover{background:var(--navy-light)}
+  button.gold{background:var(--gold);color:var(--navy)}
+  button.gold:hover{background:#c19015}
+  .reading-text{background:#fdfbf3;border:1px solid var(--border);border-left:4px solid var(--navy);padding:18px 22px;margin:12px 0;font-size:.94rem;line-height:1.7;max-height:400px;overflow-y:auto}
+  .reading-text h4{margin-top:0}
+  .reading-text p{margin-bottom:8px}
+  .line-num{color:var(--muted);font-size:.78rem;padding-right:6px}
+  .score-display{background:var(--navy);color:#fff;padding:20px;border-radius:6px;text-align:center;margin:16px 0}
+  .score-display .big{font-size:2.4rem;color:var(--gold);font-weight:bold}
+  .progress-bar{background:#e5e1d3;border-radius:10px;height:8px;overflow:hidden;margin:8px 0}
+  .progress-fill{background:var(--gold);height:100%;transition:width .3s}
+  .rubric-row{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:10px;border-bottom:1px solid var(--border)}
+  .rubric-row:last-child{border-bottom:none}
+  .score-buttons{display:flex;gap:4px}
+  .score-btn{width:36px;height:36px;border:1px solid var(--border);background:#fff;border-radius:4px;cursor:pointer;font-weight:bold;font-family:inherit}
+  .score-btn:hover{background:#f0ebd8}
+  .score-btn.selected{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+  textarea{width:100%;min-height:200px;padding:12px;border:1px solid var(--border);border-radius:4px;font-family:Georgia,serif;font-size:.95rem;line-height:1.6;resize:vertical}
+  details{background:#fff;border:1px solid var(--border);border-radius:4px;padding:10px 14px;margin:8px 0}
+  summary{cursor:pointer;font-weight:600;color:var(--navy);padding:4px 0}
+  details[open] summary{margin-bottom:8px}
+  .word-count{color:var(--muted);font-size:.85rem;text-align:right;margin-top:4px}
+  .section-divider{background:var(--navy);color:#fff;padding:14px 20px;margin:30px 0 16px;border-radius:6px;border-left:5px solid var(--gold)}
+  .section-divider h3{margin:0;color:#fff}
+  .section-divider .meta{font-size:.85rem;opacity:.85;margin-top:4px}
+  .timer-display{background:var(--navy);color:#fff;padding:8px 16px;border-radius:4px;display:inline-block;font-family:monospace;font-size:1.1rem;font-weight:bold}
+  .day-tag{display:inline-block;background:var(--gold);color:var(--navy);padding:3px 10px;border-radius:3px;font-size:.78rem;font-weight:bold;margin-right:8px}
+  .ad-mockup{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 100%);color:#fff;padding:24px;border-radius:6px;text-align:center;margin:12px 0;font-family:Arial,sans-serif}
+  .ad-mockup .ad-headline{font-size:1.4rem;font-weight:bold;color:#ffd700;margin-bottom:8px;font-style:italic}
+  .ad-mockup .ad-body{font-size:1rem;margin:8px 0}
+  .ad-mockup .ad-cta{background:#ffd700;color:#1a1a2e;padding:8px 16px;display:inline-block;margin-top:12px;font-weight:bold;border-radius:3px}
+  .ad-mockup .ad-tag{font-size:.8rem;opacity:.8;margin-top:8px}
+  @media (max-width:600px){header h1{font-size:1.4rem}nav button{padding:12px 10px;font-size:.85rem;min-width:100px}main{padding:16px 12px}.card{padding:16px}h2{font-size:1.3rem}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Nova Scotia Examination: English 10</h1>
+  <p>Interactive Study Guide • Cheat Sheet • Full Sample Exam — June 2026</p>
+</header>
+<nav>
+  <button class="tab-btn active" data-tab="overview">Overview</button>
+  <button class="tab-btn" data-tab="cheatsheet">Cheat Sheet</button>
+  <button class="tab-btn" data-tab="exam">Sample Exam</button>
+  <button class="tab-btn" data-tab="writing">Writing Coach</button>
+  <button class="tab-btn" data-tab="strategy">Strategy</button>
+</nav>
+<main>
+
+<section id="overview" class="section active">
+  <h2>What You're Walking Into</h2>
+  <p>The NSE English 10 is worth <strong>20% of your final course mark</strong>. Starting in 2026, it splits into two 60-minute sessions during your regular English class — one each on June 18 and June 19, 2026.</p>
+  <div class="grid-2" style="margin:20px 0">
+    <div class="stat-box"><span class="num">2</span><span class="lbl">Days, 60 min each</span></div>
+    <div class="stat-box"><span class="num">36</span><span class="lbl">Total Questions</span></div>
+    <div class="stat-box"><span class="num">59</span><span class="lbl">Total Points</span></div>
+    <div class="stat-box"><span class="num">20%</span><span class="lbl">of Final Grade</span></div>
+  </div>
+  <div class="card card-accent">
+    <h3>Day 1 — Reading (55 min suggested)</h3>
+    <table><tr><th>Section</th><th>Questions</th><th>Points</th><th>Time</th></tr>
+    <tr><td>Prose #1</td><td>10 multiple choice</td><td>10</td><td>25 min</td></tr>
+    <tr><td>Prose #2</td><td>10 multiple choice</td><td>10</td><td>20 min</td></tr>
+    <tr><td>Visual/Media Text</td><td>5 multiple choice</td><td>5</td><td>10 min</td></tr></table>
+  </div>
+  <div class="card card-accent">
+    <h3>Day 2 — Poetry + Writing (60 min suggested)</h3>
+    <table><tr><th>Section</th><th>Questions</th><th>Points</th><th>Time</th></tr>
+    <tr><td>Poetry</td><td>10 multiple choice</td><td>10</td><td>20 min</td></tr>
+    <tr><td>Persuasive Writing</td><td>1 essay</td><td>24</td><td>40 min</td></tr></table>
+  </div>
+  <div class="tip"><strong>Important change for 2026:</strong> There is <em>no Reading Response</em> task this year. Just multiple choice + one persuasive essay.</div>
+  <h3>What You're Allowed</h3>
+  <ul><li>A print dictionary and thesaurus (or supervised classroom device)</li><li>Up to 15 extra minutes if needed (beyond the 60-minute period)</li><li>Black or blue ink only for the essay</li></ul>
+  <h3>What You're Not Allowed</h3>
+  <ul><li>Personal phones or devices</li><li>Scrap paper (use the booklet)</li><li>Asking the teacher about question content</li></ul>
+  <h3>The Three Cognitive Levels (every reading section mixes these)</h3>
+  <p><span class="pill pill-literal">Literal</span> Answer is stated directly in the text. Just find it.</p>
+  <p><span class="pill pill-nonliteral">Non-literal</span> Inference, figurative language, connotation. Read between the lines.</p>
+  <p><span class="pill pill-analysis">Analysis</span> Critical thinking — synthesize, evaluate, compare effects across the text.</p>
+</section>
+
+<section id="cheatsheet" class="section">
+  <h2>The Cheat Sheet</h2>
+  <p>Everything worth memorizing. Open the dropdowns for examples.</p>
+  <h3>Literary Devices You Need to Recognize</h3>
+  <div class="grid-2">
+    <div class="device-box"><div class="name">Simile</div><div class="def">Comparison using <em>like</em> or <em>as</em></div><div class="ex">"Screams merging into a pleasant, discordant harmony, like jazz."</div></div>
+    <div class="device-box"><div class="name">Metaphor</div><div class="def">Direct comparison without like/as</div><div class="ex">"The crowd is one organism with many limbs."</div></div>
+    <div class="device-box"><div class="name">Personification</div><div class="def">Human qualities given to non-human things</div><div class="ex">"The pitcher cries for water to carry."</div></div>
+    <div class="device-box"><div class="name">Imagery</div><div class="def">Language that appeals to the senses</div><div class="ex">"Their skin slick, their hair one damp color."</div></div>
+    <div class="device-box"><div class="name">Symbolism</div><div class="def">Object/image standing for an idea</div><div class="ex">Water = both danger and joy in "Raging Waters."</div></div>
+    <div class="device-box"><div class="name">Irony</div><div class="def">Gap between expectation and reality</div><div class="ex">A 9-year-old teaching a 40-year-old how to have fun.</div></div>
+    <div class="device-box"><div class="name">Hyperbole</div><div class="def">Deliberate exaggeration for effect</div><div class="ex">"As if presented with a baby's decapitated head."</div></div>
+    <div class="device-box"><div class="name">Tone</div><div class="def">Author's attitude toward the subject</div><div class="ex">Whimsical, assertive, nostalgic, cynical, hopeful, ironic.</div></div>
+    <div class="device-box"><div class="name">Mood</div><div class="def">Feeling created in the reader</div><div class="ex">Tense, joyful, melancholic, suspenseful.</div></div>
+    <div class="device-box"><div class="name">Alliteration</div><div class="def">Repeated consonant sounds</div><div class="ex">"Damp feet slapping" / "brave lips."</div></div>
+    <div class="device-box"><div class="name">Connotation</div><div class="def">Emotional weight beyond the dictionary meaning</div><div class="ex">"Marched" suggests anger; "strolled" suggests calm.</div></div>
+    <div class="device-box"><div class="name">Idiom</div><div class="def">Phrase whose meaning isn't literal</div><div class="ex">"Face her fears head on."</div></div>
+    <div class="device-box"><div class="name">Foreshadowing</div><div class="def">Hint about what's coming later</div><div class="ex">A storm gathering as a character argues with a friend.</div></div>
+    <div class="device-box"><div class="name">Juxtaposition</div><div class="def">Placing two things side by side for contrast</div><div class="ex">A child's laughter heard at a funeral.</div></div>
+  </div>
+  <h3 style="margin-top:24px">Tone Words — Memorize These</h3>
+  <div class="card">
+    <p><strong>Positive:</strong> hopeful, content, joyful, nostalgic, reverent, enthusiastic, sincere, playful, whimsical, tender</p>
+    <p><strong>Negative:</strong> bitter, cynical, sarcastic, mournful, anxious, frustrated, condescending, indignant</p>
+    <p><strong>Neutral / Other:</strong> assertive, contemplative, detached, formal, urgent, ironic, ambivalent, matter-of-fact</p>
+  </div>
+  <h3>Reading Visual / Media Texts</h3>
+  <div class="card">
+    <p>Ads aren't tested on plot — they're tested on <strong>persuasive technique</strong>. Ask yourself:</p>
+    <ul><li><strong>Purpose:</strong> What is this trying to make me do or feel?</li>
+    <li><strong>Audience:</strong> Who is the target?</li>
+    <li><strong>Tone:</strong> Whimsical? Serious? Urgent?</li>
+    <li><strong>Visual choices:</strong> Why <em>that</em> colour, font, image?</li>
+    <li><strong>Word choice:</strong> Why "cruise" instead of "ferry ride"?</li>
+    <li><strong>What's <em>not</em> shown</strong> matters too — every ad is curated.</li></ul>
+  </div>
+  <h3>Reading Poetry</h3>
+  <div class="card">
+    <p><strong>Step 1:</strong> Read the whole poem twice — once for sense, once for sound.</p>
+    <p><strong>Step 2:</strong> Identify the speaker. (Not always the poet.)</p>
+    <p><strong>Step 3:</strong> Find the central image or comparison. Most poems hinge on one big metaphor.</p>
+    <p><strong>Step 4:</strong> Watch for shifts — a "but," "yet," or stanza break often signals a turn in idea.</p>
+    <p><strong>Step 5:</strong> Ask "so what?" — what is the speaker arguing about life?</p>
+  </div>
+  <h3>The Persuasive Writing Rubric (24 pts)</h3>
+  <table><tr><th>Criterion</th><th>Max</th><th>What earns the top tier</th></tr>
+  <tr><td><strong>Ideas</strong></td><td>8</td><td>Distinct main idea + vivid, relevant details</td></tr>
+  <tr><td><strong>Organization</strong></td><td>8</td><td>Skillful structure + varied transitions</td></tr>
+  <tr><td><strong>Language Use</strong></td><td>4</td><td>Vivid voice, varied sentences, strong word choice</td></tr>
+  <tr><td><strong>Conventions</strong></td><td>4</td><td>Consistently correct spelling, punctuation, grammar</td></tr></table>
+  <h3>Transition Words (Steal These for Your Essay)</h3>
+  <div class="card">
+    <p><strong>Adding:</strong> furthermore, moreover, in addition, similarly, what's more</p>
+    <p><strong>Contrasting:</strong> however, on the other hand, nevertheless, although, in contrast</p>
+    <p><strong>Cause/effect:</strong> consequently, therefore, as a result, thus, because of this</p>
+    <p><strong>Examples:</strong> for instance, to illustrate, specifically, in particular</p>
+    <p><strong>Concluding:</strong> ultimately, in essence, all things considered, it follows that</p>
+  </div>
+  <h3>Common Question Stems & What They Want</h3>
+  <details><summary>"What is the best meaning for…"</summary><p>Non-literal. Look at surrounding sentences for context. The literal dictionary meaning is usually a trap.</p></details>
+  <details><summary>"What is implied by…"</summary><p>Inference. The answer is NOT stated directly. Eliminate options that are too literal or too extreme.</p></details>
+  <details><summary>"The tone of this passage is best described as…"</summary><p>Look at word choice. Eliminate extremes (e.g., "furious" is rarely right — "frustrated" is more likely).</p></details>
+  <details><summary>"What is the main message…"</summary><p>Theme question. Answer must apply to the WHOLE text. Avoid options that are too narrow.</p></details>
+  <details><summary>"The author uses [device] to…"</summary><p>Purpose question. Ask: what effect does this create? Why did they make this choice?</p></details>
+  <details><summary>"Which best describes the speaker's attitude…"</summary><p>Look at word choice and the overall arc. Watch for shifts — the attitude at the end may differ from the beginning.</p></details>
+</section>
+
+<section id="exam" class="section">
+  <h2>Full Sample Exam</h2>
+  <p>This sample mirrors the real NSE English 10 format: <strong>two prose passages</strong> (10 questions each), <strong>one poem</strong> (10 questions), and <strong>one visual/media text</strong> (5 questions) — 35 reading questions plus the persuasive writing prompt. Click any answer for instant feedback.</p>
+
+  <div class="card"><h3 style="margin-top:0">Your Score</h3>
+    <div class="progress-bar"><div class="progress-fill" id="exam-progress" style="width:0%"></div></div>
+    <p><span id="exam-score">0</span> / <span id="exam-total">35</span> correct · <span id="exam-percent">0%</span></p>
+  </div>
+
+  <!-- ============ DAY 1 ============ -->
+  <div class="section-divider">
+    <h3><span class="day-tag">DAY 1</span> Reading Section</h3>
+    <div class="meta">25 questions · 25 points · 55 minutes suggested</div>
+  </div>
+
+  <!-- PROSE #1 -->
+  <h3>📖 Prose #1: "The Last Bus Home"</h3>
+  <p style="font-size:.9rem;color:var(--muted)">A short story · 10 questions · 25 minutes</p>
+  <div class="reading-text">
+    <p><span class="line-num">1</span> The last bus from the city to my grandmother's village runs at 9:47 p.m., and I had three minutes to make it. I sprinted past the station's flickering vending machines, my backpack thumping against my spine like an impatient drummer. The conductor, a man whose face I'd come to know over four years of weekend visits, was already swinging the door shut.</p>
+    <p><span class="line-num">5</span> "You again," he sighed, but he held the door. He always held the door.</p>
+    <p>I tumbled into a seat near the back, lungs burning, and pressed my forehead against the cool window. The bus pulled away from the platform, and the city's neon arteries dissolved into the indifferent dark of the highway. This was the part I came for, though I'd never said so out loud — not the arrival, not the departure, but this slow erasure of one world before the next began.</p>
+    <p><span class="line-num">10</span> My grandmother would be waiting at the station with a thermos of soup, the way she had been waiting since I was nine years old. The soup would always be too hot. She would always pretend the soup was the reason she'd come outside, and not me. I had stopped, somewhere around the age of fifteen, trying to thank her for it. Some kindnesses, I had learned, did not want to be named. Naming them only made them shy.</p>
+    <p><span class="line-num">15</span> The man across the aisle was reading a paperback with a cover so worn the title had abandoned it entirely. He turned each page with the same patient ceremony, as though the book were teaching him, slowly, how to be its reader. I wondered what it was about. I wondered if he knew yet. I wondered, in the way you wonder things on long bus rides, whether anyone ever really knew what their own life was about, or whether we all just kept turning pages.</p>
+    <p><span class="line-num">20</span> I closed my eyes. Two more hours. The hum of the engine carried me back, as it always did, to a Sunday morning a decade ago when my grandmother had taught me to braid bread. "The trick," she'd said, flour ghosting her wrists, "is that you can't pull. You only fold." I had not understood then. I was beginning to.</p>
+    <p>Outside, the highway unspooled into farmland. Somewhere ahead, in a small kitchen with yellow curtains, a thermos was being filled.</p>
+  </div>
+
+  <div class="question" data-correct="b">
+    <div class="q-meta"><span class="q-num">Q1</span> · <span class="pill pill-literal">Literal</span></div>
+    <div class="q-text">What time does the last bus leave the city?</div>
+    <ul class="options"><li data-val="a">9:00 p.m.</li><li data-val="b">9:47 p.m.</li><li data-val="c">10:00 p.m.</li><li data-val="d">The text doesn't say.</li></ul>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="question" data-correct="c">
+    <div class="q-meta"><span class="q-num">Q2</span> · <span class="pill pill-nonliteral">Non-literal</span></div>
+    <div class="q-text">"The city's neon arteries dissolved into the indifferent dark" (lines 7-8) compares the city to</div>
+    <ul class="options"><li data-val="a">a wound that is healing.</li><li data-val="b">a painting being washed away.</li><li data-val="c">a living body fading from view.</li><li data-val="d">a stranger's careless face.</li></ul>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="question" data-correct="d">
+    <div class="q-meta"><span class="q-num">Q3</span> · <span class="pill pill-nonliteral">Non-literal</span></div>
+    <div class="q-text">What does the conductor's "You again" (line 5) most likely reveal?</div>
+    <ul class="options"><li data-val="a">He is annoyed by the narrator's lateness.</li><li data-val="b">He doesn't recognize the narrator.</li><li data-val="c">He is suspicious of the narrator's frequent trips.</li><li data-val="d">He recognizes the narrator and is fond of her despite her lateness.</li></ul>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="question" data-correct="b">
+    <div class="q-meta"><span class="q-num">Q4</span> · <span class="pill pill-analysis">Analysis</span></div>
+    <div class="q-text">The grandmother "always pretend[s] the soup was the reason she'd come outside" (lines 11-12). What does this detail suggest about her?</div>
+    <ul class="options"><li data-val="a">She is forgetful and confused.</li><li data-val="b">She expresses love through indirect care rather than open affection.</li><li data-val="c">She is more interested in cooking than in her granddaughter.</li><li data-val="d">She is shy around strangers at the bus station.</li></ul>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="question" data-correct="c">
+    <div class="q-meta"><span class="q-num">Q5</span> · <span class="pill pill-nonliteral">Non-literal</span></div>
+    <div class="q-text">"Some kindnesses... did not want to be named. Naming them only made them shy" (lines 13-14) is an example of</div>
+    <ul class="options"><li data-val="a">simile.</li><li data-val="b">hyperbole.</li><li data-val="c">personification.</li><li data-val="d">alliteration.</li></ul>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="question" data-correct="a">
+    <div class="q-meta"><span class="q-num">Q6</span> · <span class="pill pill-analysis">Analysis</span></div>
+    <div class="q-text">The man with the worn paperback (lines 15-19) functions in the passage primarily as</div>
+    <ul class="options"><li data-val="a">a quiet symbol that prompts the narrator's reflection on her own life.</li><li data-val="b">a threat or source of unease on the bus.</li><li data-val="c">a relative the narrator hasn't seen in years.</li><li data-val="d">a comic figure to lighten the mood.</li></ul>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="question" data-correct="d">
+    <div class="q-meta"><span class="q-num">Q7</span> · <span class="pill pill-nonliteral">Non-literal</span></div>
+    <div class="q-text">"Flour ghosting her wrists" (line 21) is an example of</div>
+    <ul class="options"><li data-val="a">irony.</li><li data-val="b">hyperbole.</li><li data-val="c">simile.</li><li data-val="d">imagery.</li></ul>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="question" data-correct="a">
+    <div class="q-meta"><span class="q-num">Q8</span> · <span class="pill pill-analysis">Analysis</span></div>
+    <div class="q-text">The grandmother's bread-braiding lesson — "you can't pull. You only fold" (line 21) — most likely functions as</div>
+    <ul class="options"><li data-val="a">a metaphor for relationships and patience that the narrator now understands.</li><li data-val="b">a literal recipe instruction the narrator wants to remember.</li><li data-val="c">a memory the narrator finds confusing and frustrating.</li><li data-val="d">a sign that the grandmother was a strict teacher.</li></ul>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="question" data-correct="b">
+    <div class="q-meta"><span class="q-num">Q9</span> · <span class="pill pill-analysis">Analysis</span></div>
+    <div class="q-text">The tone of this passage is best described as</div>
+    <ul class="options"><li data-val="a">tense and suspenseful.</li><li data-val="b">reflective and tender.</li><li data-val="c">cynical and detached.</li><li data-val="d">cheerful and lighthearted.</li></ul>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="question" data-correct="c">
+    <div class="q-meta"><span class="q-num">Q10</span> · <span class="pill pill-analysis">Analysis</span></div>
+    <div class="q-text">The closing image — "in a small kitchen with yellow curtains, a thermos was being filled" (line 24) — works as</div>
+    <ul class="options"><li data-val="a">an unrelated detail to establish setting.</li><li data-val="b">a sign that the narrator will not arrive in time.</li><li data-val="c">an emotional resolution that mirrors the grandmother's quiet, ongoing love.</li><li data-val="d">a hint that the grandmother has forgotten her granddaughter is coming.</li></ul>
+    <div class="feedback"></div>
+  </div>
+
+  <!-- PROSE #2 -->
+  <h3 style="margin-top:30px">📖 Prose #2: "The Algorithm Knows"</h3>
+  <p style="font-size:.9rem;color:var(--muted)">An opinion essay · 10 questions · 20 minutes</p>
+  <div class="reading-text">
+    <p><span class="line-num">1</span> Last Tuesday, my phone suggested I might enjoy a documentary about competitive cheese-rolling in rural England. I had not searched for cheese-rolling. I had not, to my recollection, ever spoken the word "cheese" in the vicinity of my phone. And yet, when I tapped the recommendation, I watched the entire forty-three-minute film without blinking, then immediately texted my sister to demand she watch it too.</p>
+    <p><span class="line-num">5</span> The algorithm, it seems, knows me better than I know myself.</p>
+    <p>This is the part where, traditionally, an essay would warn you about the dangers of surveillance capitalism. I will not do that here, partly because that essay has already been written several thousand times, and partly because I am not sure the warnings are working. We click "I agree." We always click "I agree." The terms of service could pledge our firstborn children to a software company in Bangalore and we would still scroll past, hunting the X to make the box go away.</p>
+    <p><span class="line-num">10</span> Instead, I want to ask a stranger question. What happens to a person who is, at every moment of every day, gently and invisibly told what they want?</p>
+    <p>When I was sixteen, choosing a song to play at a party meant standing in front of someone's CD shelf, judging their taste, occasionally fighting about whether the next track should be Outkast or Radiohead. The fight was the point. The fight was how we learned each other. Now we hand the aux cord to a streaming service that has already decided, with considerable accuracy, what the room wants to hear next. The room nods along. No one fights. No one is surprised.</p>
+    <p><span class="line-num">15</span> I notice, in myself, a creeping inability to be bored. The moment a film slows down, my thumb itches for the next thing. The moment a conversation lulls, I reach for my pocket. Boredom used to be the soil where ideas grew — I had a whole adolescence of staring at ceilings, and from that staring came, eventually, a book. I do not stare at ceilings anymore. The algorithm will not let me.</p>
+    <p>It would be easy to blame the technology. But the technology is, in the end, just very good at giving us what we asked for. We asked for convenience, and we got it. We asked to be entertained, and we got that too. What we did not realize we were also asking for was a kind of slow narrowing — a world in which every recommendation looks a little more like the last one, until eventually the room you live in is wallpapered with versions of yourself.</p>
+    <p><span class="line-num">22</span> So here is my modest proposal. Once a week, do something the algorithm did not suggest. Read a book a stranger left on a bench. Watch a film with a confusing title. Listen to music you actively dislike for thirty seconds longer than is comfortable. Pick a fight, gently, about a song. Be a little harder to predict.</p>
+    <p>The cheese-rolling documentary really was excellent. But I would like to discover the next one myself.</p>
+  </div>
+
+  <div class="question" data-correct="b">
+    <div class="q-meta"><span class="q-num">Q11</span> · <span class="pill pill-literal">Literal</span></div>
+    <div class="q-text">What did the author's phone recommend on Tuesday?</div>
+    <ul class="options"><li data-val="a">A new music app.</li><li data-val="b">A documentary about cheese-rolling.</li><li data-val="c">A book about competitive sports.</li><li data-val="d">A film by Outkast.</li></ul>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="question" data-correct="d">
+    <div class="q-meta"><span class="q-num">Q12</span> · <span class="pill pill-nonliteral">Non-literal</span></div>
+    <div class="q-text">"The terms of service could pledge our firstborn children to a software company in Bangalore" (lines 8-9) is an example of</div>
+    <ul class="options"><li data-val="a">simile.</li><li data-val="b">irony.</li><li data-val="c">metaphor.</li><li data-val="d">hyperbole.</li></ul>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="question" data-correct="a">
+    <div class="q-meta"><span class="q-num">Q13</span> · <span class="pill pill-analysis">Analysis</span></div>
+    <div class="q-text">The author says "the fight was the point. The fight was how we learned each other" (line 13). What is the broader argument here?</div>
+    <ul class="options"><li data-val="a">Friction and disagreement are how people connect and develop taste.</li><li data-val="b">Teenagers are naturally argumentative.</li><li data-val="c">Music sounds better when it is debated first.</li><li data-val="d">CDs were superior technology to streaming.</li></ul>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="question" data-correct="c">
+    <div class="q-meta"><span class="q-num">Q14</span> · <span class="pill pill-nonliteral">Non-literal</span></div>
+    <div class="q-text">"Boredom used to be the soil where ideas grew" (line 16) is</div>
+    <ul class="options"><li data-val="a">a personification of boredom.</li><li data-val="b">an idiom.</li><li data-val="c">a metaphor.</li><li data-val="d">an example of irony.</li></ul>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="question" data-correct="b">
+    <div class="q-meta"><span class="q-num">Q15</span> · <span class="pill pill-nonliteral">Non-literal</span></div>
+    <div class="q-text">"The room you live in is wallpapered with versions of yourself" (line 21) suggests that algorithms</div>
+    <ul class="options"><li data-val="a">are interior decorators of online spaces.</li><li data-val="b">surround us with content that only reflects what we already are.</li><li data-val="c">make us forget what our homes look like.</li><li data-val="d">change our personalities completely.</li></ul>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="question" data-correct="d">
+    <div class="q-meta"><span class="q-num">Q16</span> · <span class="pill pill-analysis">Analysis</span></div>
+    <div class="q-text">The author says she will <em>not</em> warn readers about surveillance capitalism (line 6). Why?</div>
+    <ul class="options"><li data-val="a">She does not believe surveillance capitalism is real.</li><li data-val="b">She works for a software company.</li><li data-val="c">She finds the topic boring.</li><li data-val="d">Those warnings have been made many times and have not changed behaviour.</li></ul>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="question" data-correct="a">
+    <div class="q-meta"><span class="q-num">Q17</span> · <span class="pill pill-analysis">Analysis</span></div>
+    <div class="q-text">The tone of this essay is best described as</div>
+    <ul class="options"><li data-val="a">witty and self-aware.</li><li data-val="b">furious and accusatory.</li><li data-val="c">nostalgic and mournful.</li><li data-val="d">academic and detached.</li></ul>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="question" data-correct="c">
+    <div class="q-meta"><span class="q-num">Q18</span> · <span class="pill pill-analysis">Analysis</span></div>
+    <div class="q-text">The author's "modest proposal" (line 22) asks readers to</div>
+    <ul class="options"><li data-val="a">delete their streaming apps and stop using phones.</li><li data-val="b">complain to tech companies more often.</li><li data-val="c">deliberately seek out experiences the algorithm would not suggest.</li><li data-val="d">avoid all forms of entertainment for one week.</li></ul>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="question" data-correct="b">
+    <div class="q-meta"><span class="q-num">Q19</span> · <span class="pill pill-analysis">Analysis</span></div>
+    <div class="q-text">Why does the author end the essay with "I would like to discover the next one myself" (line 24)?</div>
+    <ul class="options"><li data-val="a">To suggest she will stop watching documentaries.</li><li data-val="b">To circle back to the opening anecdote and reinforce her main point about reclaiming choice.</li><li data-val="c">To recommend the cheese-rolling documentary.</li><li data-val="d">To apologize for trusting the algorithm.</li></ul>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="question" data-correct="d">
+    <div class="q-meta"><span class="q-num">Q20</span> · <span class="pill pill-analysis">Analysis</span></div>
+    <div class="q-text">What is the central argument of this essay?</div>
+    <ul class="options"><li data-val="a">Streaming services have ruined music.</li><li data-val="b">Technology companies should be banned.</li><li data-val="c">Boredom is a sign of laziness.</li><li data-val="d">Letting algorithms shape our choices slowly narrows who we can become.</li></ul>
+    <div class="feedback"></div>
+  </div>
+
+  <!-- VISUAL/MEDIA -->
+  <h3 style="margin-top:30px">🖼️ Visual/Media Text: A Library Poster</h3>
+  <p style="font-size:.9rem;color:var(--muted)">A print advertisement · 5 questions · 10 minutes</p>
+  <div class="ad-mockup">
+    <div style="font-style:italic;font-family:'Brush Script MT',cursive;font-size:1.2rem;opacity:.95;margin-bottom:14px">"Somewhere else, for a little while."</div>
+    <div style="background:#fdfbf3;color:#3a2a1a;padding:30px 20px;margin:8px 0;border-radius:4px">
+      <div style="font-size:3rem">📚</div>
+      <div style="font-size:.85rem;color:#7a5a3a;margin-top:8px;font-style:italic">[A teen reading in a softly lit chair, steaming mug beside them]</div>
+    </div>
+    <div class="ad-headline" style="font-style:normal;font-family:Arial,sans-serif">YOUR LIBRARY.</div>
+    <div class="ad-body" style="font-family:Arial,sans-serif">Every book is a door.</div>
+    <div class="ad-tag">Halifax Public Libraries · halifaxlibrary.ca</div>
+  </div>
+
+  <div class="question" data-correct="b">
+    <div class="q-meta"><span class="q-num">Q21</span> · <span class="pill pill-literal">Literal</span></div>
+    <div class="q-text">Who is the target audience for this poster?</div>
+    <ul class="options"><li data-val="a">Library employees.</li><li data-val="b">High school students.</li><li data-val="c">Parents of young children.</li><li data-val="d">Tourists visiting Halifax.</li></ul>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="question" data-correct="c">
+    <div class="q-meta"><span class="q-num">Q22</span> · <span class="pill pill-analysis">Analysis</span></div>
+    <div class="q-text">The slogan "Every book is a door" is a metaphor that suggests</div>
+    <ul class="options"><li data-val="a">books should be kept in bookshelves like doors in walls.</li><li data-val="b">libraries should have many entrances.</li><li data-val="c">reading allows access to other worlds and experiences.</li><li data-val="d">books are barriers between readers and reality.</li></ul>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="question" data-correct="d">
+    <div class="q-meta"><span class="q-num">Q23</span> · <span class="pill pill-analysis">Analysis</span></div>
+    <div class="q-text">Why is "Somewhere else, for a little while" written in handwritten cursive rather than the same clean type as the slogan?</div>
+    <ul class="options"><li data-val="a">To save money on professional fonts.</li><li data-val="b">To suggest the library is old-fashioned.</li><li data-val="c">To hide the message from casual readers.</li><li data-val="d">To create a personal, dreamlike feeling that contrasts with the official slogan.</li></ul>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="question" data-correct="a">
+    <div class="q-meta"><span class="q-num">Q24</span> · <span class="pill pill-nonliteral">Non-literal</span></div>
+    <div class="q-text">The warm lighting and steaming mug primarily appeal to the viewer's sense of</div>
+    <ul class="options"><li data-val="a">comfort and escape.</li><li data-val="b">academic achievement.</li><li data-val="c">urgency and excitement.</li><li data-val="d">competition and ambition.</li></ul>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="question" data-correct="c">
+    <div class="q-meta"><span class="q-num">Q25</span> · <span class="pill pill-analysis">Analysis</span></div>
+    <div class="q-text">What is the primary persuasive strategy of this poster?</div>
+    <ul class="options"><li data-val="a">Listing the practical services the library offers.</li><li data-val="b">Comparing the library favourably to bookstores.</li><li data-val="c">Selling reading as an emotional experience rather than as homework.</li><li data-val="d">Warning students about the consequences of not reading.</li></ul>
+    <div class="feedback"></div>
+  </div>
+
+  <!-- ============ DAY 2 ============ -->
+  <div class="section-divider">
+    <h3><span class="day-tag">DAY 2</span> Poetry + Writing</h3>
+    <div class="meta">10 multiple-choice + 1 essay · 34 points · 60 minutes suggested</div>
+  </div>
+
+  <!-- POETRY -->
+  <h3>🎭 Poetry: "After the Storm"</h3>
+  <p style="font-size:.9rem;color:var(--muted)">A free-verse poem · 10 questions · 20 minutes</p>
+  <div class="reading-text">
+    <p><span class="line-num">1</span> The morning arrives bruised but breathing,<br>
+    sky the color of an old apology.<br>
+    Branches lie scattered like the sentences<br>
+    we did not finish saying last night.</p>
+    <p><span class="line-num">5</span> A neighbor steps onto her porch<br>
+    in slippers, surveys her ruined garden,<br>
+    and laughs — actually laughs —<br>
+    at the tomato cages bent into question marks.</p>
+    <p><span class="line-num">9</span> Her dog, who is old, who has seen<br>
+    every storm this house has ever held,<br>
+    leans against her thigh with the patience<br>
+    of something that has already forgiven the wind.</p>
+    <p><span class="line-num">13</span> I want to learn this:<br>
+    how to greet what is broken<br>
+    not as a thief in the house<br>
+    but as a guest who has stayed too long</p>
+    <p><span class="line-num">17</span> and is, finally, leaving.<br>
+    I want to learn to laugh<br>
+    at the question marks the wind has left me,<br>
+    to set my own table among the wreckage,</p>
+    <p><span class="line-num">21</span> to call it morning,<br>
+    and mean it.</p>
+  </div>
+
+  <div class="question" data-correct="c">
+    <div class="q-meta"><span class="q-num">Q26</span> · <span class="pill pill-nonliteral">Non-literal</span></div>
+    <div class="q-text">"Sky the color of an old apology" (line 2) is an example of</div>
+    <ul class="options"><li data-val="a">alliteration.</li><li data-val="b">personification.</li><li data-val="c">metaphor.</li><li data-val="d">irony.</li></ul>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="question" data-correct="b">
+    <div class="q-meta"><span class="q-num">Q27</span> · <span class="pill pill-nonliteral">Non-literal</span></div>
+    <div class="q-text">"Branches lie scattered like the sentences / we did not finish saying last night" (lines 3-4) suggests</div>
+    <ul class="options"><li data-val="a">the speaker witnessed an actual conversation during the storm.</li><li data-val="b">the storm parallels an unresolved emotional argument.</li><li data-val="c">the speaker is angry at someone who did not speak.</li><li data-val="d">the branches contain hidden writing.</li></ul>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="question" data-correct="b">
+    <div class="q-meta"><span class="q-num">Q28</span> · <span class="pill pill-analysis">Analysis</span></div>
+    <div class="q-text">The neighbor's laughter (line 7) most likely represents</div>
+    <ul class="options"><li data-val="a">denial of the damage caused by the storm.</li><li data-val="b">acceptance and resilience in the face of loss.</li><li data-val="c">cruelty toward those whose gardens were ruined.</li><li data-val="d">confusion about what has happened.</li></ul>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="question" data-correct="d">
+    <div class="q-meta"><span class="q-num">Q29</span> · <span class="pill pill-nonliteral">Non-literal</span></div>
+    <div class="q-text">"Tomato cages bent into question marks" (line 8) is best described as</div>
+    <ul class="options"><li data-val="a">simile and irony.</li><li data-val="b">personification only.</li><li data-val="c">alliteration only.</li><li data-val="d">imagery and metaphor.</li></ul>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="question" data-correct="a">
+    <div class="q-meta"><span class="q-num">Q30</span> · <span class="pill pill-analysis">Analysis</span></div>
+    <div class="q-text">The dog (lines 9-12) is described as having "the patience / of something that has already forgiven the wind." This suggests the dog represents</div>
+    <ul class="options"><li data-val="a">an example of the calm acceptance the speaker wants to learn.</li><li data-val="b">a symbol of the speaker's anger toward nature.</li><li data-val="c">a literal pet that needs to be calmed during storms.</li><li data-val="d">a contrast to the neighbor's cheerful attitude.</li></ul>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="question" data-correct="d">
+    <div class="q-meta"><span class="q-num">Q31</span> · <span class="pill pill-analysis">Analysis</span></div>
+    <div class="q-text">The poem contrasts two ways of greeting "what is broken" (line 14). The speaker rejects which view?</div>
+    <ul class="options"><li data-val="a">Brokenness as a teacher.</li><li data-val="b">Brokenness as a guest who is leaving.</li><li data-val="c">Brokenness as something to laugh at.</li><li data-val="d">Brokenness as a thief who has invaded.</li></ul>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="question" data-correct="c">
+    <div class="q-meta"><span class="q-num">Q32</span> · <span class="pill pill-nonliteral">Non-literal</span></div>
+    <div class="q-text">"Set my own table among the wreckage" (line 20) most likely means</div>
+    <ul class="options"><li data-val="a">the speaker plans to host a literal dinner party.</li><li data-val="b">the speaker is going to clean up the debris.</li><li data-val="c">the speaker wants to make a meaningful life even amid loss.</li><li data-val="d">the speaker is angry about furniture that was destroyed.</li></ul>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="question" data-correct="b">
+    <div class="q-meta"><span class="q-num">Q33</span> · <span class="pill pill-analysis">Analysis</span></div>
+    <div class="q-text">"To call it morning, / and mean it" (lines 21-22) suggests that</div>
+    <ul class="options"><li data-val="a">it is currently nighttime.</li><li data-val="b">true acceptance requires more than just acknowledging the day.</li><li data-val="c">the speaker is unsure of the time.</li><li data-val="d">morning is the most beautiful part of the day.</li></ul>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="question" data-correct="a">
+    <div class="q-meta"><span class="q-num">Q34</span> · <span class="pill pill-analysis">Analysis</span></div>
+    <div class="q-text">The tone of this poem is best described as</div>
+    <ul class="options"><li data-val="a">contemplative and hopeful.</li><li data-val="b">bitter and resigned.</li><li data-val="c">cheerful and lighthearted.</li><li data-val="d">angry and accusing.</li></ul>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="question" data-correct="c">
+    <div class="q-meta"><span class="q-num">Q35</span> · <span class="pill pill-analysis">Analysis</span></div>
+    <div class="q-text">What is the central message of this poem?</div>
+    <ul class="options"><li data-val="a">Storms are dangerous and should be feared.</li><li data-val="b">Gardens require constant maintenance.</li><li data-val="c">Resilience is the practice of meeting loss with openness rather than resentment.</li><li data-val="d">Old age teaches dogs to be calm.</li></ul>
+    <div class="feedback"></div>
+  </div>
+
+  <button class="primary gold" id="reset-exam">Reset All Answers</button>
+  <button class="primary" id="show-summary">Show My Score Breakdown</button>
+  <div id="summary-card" style="display:none;margin-top:16px"></div>
+
+  <!-- WRITING PROMPT -->
+  <div class="section-divider" style="margin-top:40px">
+    <h3>✍️ Persuasive Writing Task</h3>
+    <div class="meta">1 essay · 24 points · 40 minutes suggested · Day 2</div>
+  </div>
+  <div class="card card-accent">
+    <h4 style="margin-top:0">Prompt</h4>
+    <p style="font-size:1.1rem;color:var(--navy);font-weight:600">"In a world full of recommendations, it is more important than ever to make our own choices."</p>
+    <p>Write an essay either <strong>for or against</strong> this statement. Clearly explain and support your ideas with details and examples.</p>
+    <p style="font-size:.9rem;color:var(--muted)">Head to the <strong>Writing Coach</strong> tab to draft your response and self-score it.</p>
+  </div>
+</section>
+
+<section id="writing" class="section">
+  <h2>Persuasive Writing Coach</h2>
+  <p>The essay is worth <strong>24 of 59 total points (≈40% of the exam)</strong>. This is where the most points are gained and lost.</p>
+  <h3>The Structure That Always Works</h3>
+  <div class="card">
+    <h4>Introduction (3-4 sentences)</h4>
+    <ul><li><strong>Hook:</strong> a quote, a question, a vivid image, or a short story</li><li><strong>Bridge:</strong> connect the hook to the topic</li><li><strong>Thesis:</strong> a clear statement of your position</li></ul>
+    <h4>Body Paragraph 1 (Strongest argument)</h4>
+    <ul><li>Topic sentence stating your point</li><li>Explanation</li><li>Specific example (real, hypothetical, literary, or personal)</li><li>Sentence linking back to thesis</li></ul>
+    <h4>Body Paragraph 2 (Second argument)</h4>
+    <p>Same structure, different angle. If paragraph 1 was personal, make paragraph 2 broader/societal.</p>
+    <h4>Body Paragraph 3 (Counterargument or third point)</h4>
+    <p>Acknowledging the other side and refuting it shows sophistication. <em>"Some might argue… however…"</em></p>
+    <h4>Conclusion (3-4 sentences)</h4>
+    <ul><li>Restate thesis in fresh words</li><li>Briefly summarize main points</li><li>End with a memorable thought — a call to action, a question, or an image that echoes your hook</li></ul>
+  </div>
+
+  <h3>Practice Prompts</h3>
+  <div class="card">
+    <p>Pick any prompt and draft a response below. Real exam topics tend to be open-ended statements about life, choice, learning, or society.</p>
+    <ol>
+      <li>"In a world full of recommendations, it is more important than ever to make our own choices." <em>(this exam's prompt)</em></li>
+      <li>"People of different ages can learn from each other." <em>(2024 sample)</em></li>
+      <li>"It is better to take a risk and fail than to never try at all."</li>
+      <li>"Social media does more harm than good."</li>
+      <li>"Schools should teach life skills as much as academic subjects."</li>
+    </ol>
+  </div>
+
+  <div class="card card-accent">
+    <h4 style="margin-top:0">Your Draft</h4>
+    <textarea id="essay-text" placeholder="Begin your essay here. Aim for 4-5 paragraphs."></textarea>
+    <div class="word-count">Word count: <span id="word-count">0</span></div>
+  </div>
+
+  <h3>Self-Score with the Rubric</h3>
+  <p>Honestly assess your draft using the official rubric. Click the score for each criterion.</p>
+  <div class="card">
+    <div class="rubric-row">
+      <div><strong>Ideas (×2 = max 8)</strong>
+        <details><summary>Score guide</summary>
+          <p><strong>4 (= 7-8 pts):</strong> Distinct main idea + vivid, relevant details.</p>
+          <p><strong>3 (= 5-6 pts):</strong> Clear main idea + relevant details.</p>
+          <p><strong>2 (= 3-4 pts):</strong> Evident idea, somewhat developed; some irrelevant details.</p>
+          <p><strong>1 (= 1-2 pts):</strong> No main idea or doesn't address prompt.</p>
+        </details></div>
+      <div class="score-buttons" data-criterion="ideas"><button class="score-btn" data-score="1">1</button><button class="score-btn" data-score="2">2</button><button class="score-btn" data-score="3">3</button><button class="score-btn" data-score="4">4</button></div>
+    </div>
+    <div class="rubric-row">
+      <div><strong>Organization (×2 = max 8)</strong>
+        <details><summary>Score guide</summary>
+          <p><strong>4 (= 7-8 pts):</strong> Skillfully organized + skillful varied transitions.</p>
+          <p><strong>3 (= 5-6 pts):</strong> Organized + effective varied transitions.</p>
+          <p><strong>2 (= 3-4 pts):</strong> Somewhat organized; vague transitions.</p>
+          <p><strong>1 (= 1-2 pts):</strong> Lacking organization.</p>
+        </details></div>
+      <div class="score-buttons" data-criterion="org"><button class="score-btn" data-score="1">1</button><button class="score-btn" data-score="2">2</button><button class="score-btn" data-score="3">3</button><button class="score-btn" data-score="4">4</button></div>
+    </div>
+    <div class="rubric-row">
+      <div><strong>Language Use (max 4)</strong>
+        <details><summary>Score guide</summary>
+          <p><strong>4:</strong> Vivid, skillful — strong voice, varied sentences.</p>
+          <p><strong>3:</strong> Clear and fluid writing.</p>
+          <p><strong>2:</strong> Vague or mechanical writing.</p>
+          <p><strong>1:</strong> Confusing; little evidence of style.</p>
+        </details></div>
+      <div class="score-buttons" data-criterion="lang"><button class="score-btn" data-score="1">1</button><button class="score-btn" data-score="2">2</button><button class="score-btn" data-score="3">3</button><button class="score-btn" data-score="4">4</button></div>
+    </div>
+    <div class="rubric-row">
+      <div><strong>Conventions (max 4)</strong>
+        <details><summary>Score guide</summary>
+          <p><strong>4:</strong> Consistently correct spelling, punctuation, grammar.</p>
+          <p><strong>3:</strong> Generally correct.</p>
+          <p><strong>2:</strong> Errors noticeable but communication is coherent.</p>
+          <p><strong>1:</strong> Errors confuse the communication.</p>
+        </details></div>
+      <div class="score-buttons" data-criterion="conv"><button class="score-btn" data-score="1">1</button><button class="score-btn" data-score="2">2</button><button class="score-btn" data-score="3">3</button><button class="score-btn" data-score="4">4</button></div>
+    </div>
+  </div>
+
+  <div class="score-display" id="essay-score-display" style="display:none">
+    <p>Your estimated essay score:</p>
+    <div class="big"><span id="essay-final">0</span> / 24</div>
+    <p id="essay-percent">0%</p>
+  </div>
+
+  <h3>Sample Hook</h3>
+  <div class="card">
+    <p><strong>For "People of different ages can learn from each other":</strong></p>
+    <p style="margin-left:20px;font-style:italic">"My grandmother does not own a smartphone. I cannot fix a leaky faucet. Last summer, sitting at her kitchen table, we agreed to teach each other — and discovered that the lessons we exchanged were never really about phones or plumbing at all."</p>
+  </div>
+
+  <h3>Words That Make Markers Smile</h3>
+  <div class="card">
+    <ul>
+      <li><strong>"Good" →</strong> meaningful, valuable, beneficial, worthwhile</li>
+      <li><strong>"Bad" →</strong> harmful, detrimental, destructive, problematic</li>
+      <li><strong>"A lot" →</strong> considerable, substantial, numerous, abundant</li>
+      <li><strong>"Said" →</strong> argued, claimed, observed, contended</li>
+      <li><strong>"Show" →</strong> demonstrate, reveal, illustrate, indicate</li>
+      <li><strong>"Important" →</strong> crucial, essential, significant, fundamental</li>
+    </ul>
+  </div>
+</section>
+
+<section id="strategy" class="section">
+  <h2>Test-Day Strategy</h2>
+  <h3>Time Management</h3>
+  <div class="card">
+    <h4>Day 1 — 60 minutes for 25 questions</h4>
+    <ul><li><strong>Prose #1 (10 Qs):</strong> ~25 min — read once carefully, then answer</li>
+    <li><strong>Prose #2 (10 Qs):</strong> ~20 min</li>
+    <li><strong>Visual/Media (5 Qs):</strong> ~10 min</li>
+    <li><strong>Buffer:</strong> ~5 min to check answers</li></ul>
+    <h4>Day 2 — 60 minutes for 11 questions</h4>
+    <ul><li><strong>Poetry (10 Qs):</strong> ~20 min — read poem twice before answering</li>
+    <li><strong>Essay (1):</strong> ~40 min — 5 plan, 30 write, 5 revise</li></ul>
+  </div>
+  <h3>Multiple Choice Strategy</h3>
+  <div class="card">
+    <ol><li><strong>Read the question first</strong> if you can — it focuses your reading.</li>
+    <li><strong>Predict your own answer</strong> before looking at the choices.</li>
+    <li><strong>Eliminate two wrong answers immediately.</strong> One is usually too extreme, one is unrelated.</li>
+    <li><strong>Trap warning:</strong> the "obvious" answer is sometimes a partial truth.</li>
+    <li><strong>Watch for absolutes:</strong> "always," "never," "all," "none" — usually wrong on inference questions.</li>
+    <li><strong>If stuck, mark and move on.</strong></li></ol>
+  </div>
+  <h3>Essay Day Strategy (the 40-minute plan)</h3>
+  <div class="card">
+    <p><strong>Minutes 0–5: Plan</strong></p>
+    <ul><li>Pick your stance fast — a "weaker" position you can argue beats a strong one you can't</li>
+    <li>List 3 main points, jot one example for each</li>
+    <li>Draft your thesis sentence</li></ul>
+    <p><strong>Minutes 5–35: Write</strong></p>
+    <ul><li>Don't go back to fix sentences — keep momentum</li>
+    <li>One idea per paragraph</li>
+    <li>Use transitions every paragraph break</li></ul>
+    <p><strong>Minutes 35–40: Revise</strong></p>
+    <ul><li>Read through once for sense</li>
+    <li>Fix obvious spelling/punctuation</li>
+    <li>Make sure each paragraph ties back to your thesis</li></ul>
+  </div>
+  <h3>The Night Before</h3>
+  <div class="card">
+    <ul><li>Review the literary devices cheat sheet — recognition is most of the battle</li>
+    <li>Write one practice essay or outline on a random topic</li>
+    <li>Pack: blue/black pens, a print dictionary if you have one</li>
+    <li>Don't pull an all-nighter. Sleep helps memory and reasoning.</li></ul>
+  </div>
+  <h3>If You Run Out of Time</h3>
+  <div class="card">
+    <ul><li><strong>Multiple choice:</strong> Never leave blank. There's no penalty for guessing.</li>
+    <li><strong>Essay:</strong> If your conclusion will be rushed, write one sentence that restates your thesis. A rushed conclusion is much better than no conclusion.</li></ul>
+  </div>
+  <div class="tip" style="margin-top:24px">
+    <strong>Last reminder:</strong> The exam is worth 20% of your final grade — meaning your classwork is 80%. Even a rough exam day is recoverable. Stay calm, do your best, and trust the work you've already done.
+  </div>
+</section>
+
+</main>
+<script>
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const t=btn.dataset.tab;
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(t).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+
+const explanations={
+  1:{b:"Correct — 'The last bus from the city... runs at 9:47 p.m.' is stated directly in line 1.",a:"Check line 1 — the time is stated.",c:"Not quite — line 1 has the exact time.",d:"It does say — line 1."},
+  2:{c:"Correct — 'arteries' (a body part) and 'dissolved' make this an extended comparison of the city to a living body.",a:"Wounds suggest injury; the focus here is on the city as a body.",b:"There's no painting imagery — 'arteries' points to a body.",d:"Faces aren't suggested by the imagery."},
+  3:{d:"Correct — 'He always held the door' shows recurring kindness. The sigh is affectionate, not hostile.",a:"The next line undercuts annoyance: 'He always held the door.'",b:"He clearly does — 'You again.'",c:"Nothing in the passage suggests suspicion."},
+  4:{b:"Correct — pretending the soup is the reason is a way to give care without making a fuss.",a:"There's nothing about forgetfulness — the pretending is deliberate.",c:"The whole point is the opposite — the soup is a pretext.",d:"She comes for her granddaughter, not because she's shy."},
+  5:{c:"Correct — kindnesses are given a human action ('did not want to be named' / 'made them shy'). That's personification.",a:"There's no 'like' or 'as' — not a simile.",b:"Hyperbole is exaggeration; this isn't exaggerated, it's giving feelings to abstract ideas.",d:"Not repeated consonants."},
+  6:{a:"Correct — the worn book and the narrator's wondering ('whether anyone ever really knew what their own life was about') make him a reflective symbol.",b:"There's no menace in the description.",c:"He's described as a stranger across the aisle.",d:"The tone around him is contemplative, not comic."},
+  7:{d:"Correct — 'flour ghosting her wrists' is a sensory image that lets you see the kitchen.",a:"There's no contradiction or expectation gap.",b:"It's not exaggerated.",c:"There's no 'like' or 'as'."},
+  8:{a:"Correct — 'I had not understood then. I was beginning to.' Combined with the journey of reflection, the lesson is clearly more than baking.",b:"The narrator reflects on it as a deeper truth.",c:"She's beginning to understand, not feeling frustrated.",d:"The grandmother is depicted as patient, not strict."},
+  9:{b:"Correct — quiet remembering, tender care, and gentle insight produce a reflective, tender tone.",a:"The opening sprint is brief; the rest is calm reflection.",c:"There's nothing cynical about the warmth toward the grandmother.",d:"It's gentle, not cheerful or lighthearted."},
+  10:{c:"Correct — the closing image returns us to the grandmother's quiet, ongoing love. It mirrors the whole passage's theme.",a:"It's anything but unrelated — it ties the piece together.",b:"The image is reassuring, not ominous.",d:"There's no hint of forgetting; the thermos is being filled, as always."},
+  11:{b:"Correct — 'a documentary about competitive cheese-rolling in rural England' is stated in line 1.",a:"No app is mentioned.",c:"The recommendation was a documentary, not a book.",d:"Outkast is mentioned later as a music example, not the recommendation."},
+  12:{d:"Correct — the absurd image of pledging children to a software company is deliberate exaggeration.",a:"There's no 'like' or 'as'.",b:"Irony involves a gap between expectation and reality.",c:"It's exaggeration, not a comparison standing for something else."},
+  13:{a:"Correct — the broader argument is that disagreement and friction are how we develop taste and connect.",b:"That's a side observation, not the broader argument.",c:"This is too literal; the argument is about disagreement, not sound quality.",d:"Format isn't the point — the social act is."},
+  14:{c:"Correct — boredom is directly compared to soil. No 'like' or 'as.'",a:"Personification gives human traits; here boredom is a thing (soil), not a person.",b:"It's a fresh comparison, not a fixed phrase.",d:"There's no contradiction with expectation."},
+  15:{b:"Correct — wallpaper covers walls; the metaphor says algorithms cover your environment with reflections of you.",a:"Too literal — the wallpaper is figurative.",c:"Nothing about forgetting homes is implied.",d:"The argument is narrowing, not changing personality entirely."},
+  16:{d:"Correct — 'partly because that essay has already been written several thousand times, and partly because I am not sure the warnings are working.'",a:"She acknowledges its existence — she's just not writing about it.",b:"Not stated.",c:"The author is engaged, not bored."},
+  17:{a:"Correct — 'I will not do that here' (sly), 'aux cord,' the cheese-rolling opener — all witty and self-aware.",b:"The tone is gentle and reflective, not furious.",c:"There's nostalgia, but it's mixed with humour and direction — not mournful.",d:"It's personal and conversational, not academic."},
+  18:{c:"Correct — 'do something the algorithm did not suggest.'",a:"Not what she proposes — she suggests one thing a week.",b:"Not mentioned.",d:"Far more extreme than what she proposes."},
+  19:{b:"Correct — circling back to the cheese-rolling opener and saying 'I would like to discover the next one myself' reinforces the theme of reclaiming choice.",a:"Not implied.",c:"That's a side detail.",d:"There's no apology — there's a quiet resolve."},
+  20:{d:"Correct — she argues that gentle, invisible recommendations slowly narrow who we become.",a:"Too narrow — music is just one example.",b:"She doesn't call for bans.",c:"She argues the opposite — boredom is generative."},
+  21:{b:"Correct — the poster shows a teen with a book, posted in a high school hallway.",a:"Library employees aren't an advertising target.",c:"The image features a teenager, not a young child.",d:"The Halifax library logo and student figure point to students."},
+  22:{c:"Correct — 'door' is a metaphor: a book opens passage to other places (worlds, experiences, ideas).",a:"Too literal — 'door' is figurative.",b:"Same — taking 'door' literally as architecture.",d:"Opposite of the intended meaning."},
+  23:{d:"Correct — handwriting suggests something personal and dreamlike, contrasting with the official institutional voice of the slogan.",a:"Cost has nothing to do with this design choice.",b:"Old-fashioned wouldn't fit with the warm, inviting message.",c:"Posters are designed to be read."},
+  24:{a:"Correct — warm light + steam = cozy comfort and the appeal of escape.",b:"There's no homework or achievement imagery.",c:"Warm/quiet imagery is the opposite of urgent.",d:"Nothing in the image suggests competition."},
+  25:{c:"Correct — every choice (warm light, cozy chair, mug, dreamy slogan) sells reading as feeling, not duty.",a:"There's no list of services.",b:"No comparison to bookstores appears.",d:"There's no warning or fear-based appeal."},
+  26:{c:"Correct — directly comparing the sky's colour to an apology (without 'like'/'as') is metaphor.",a:"Alliteration is repeated consonant sounds.",b:"Personification gives human traits to non-human things.",d:"Irony involves a gap between expectation and reality."},
+  27:{b:"Correct — the simile links the storm's debris to an unfinished argument, suggesting an emotional parallel.",a:"Treating it as literal misses the simile.",c:"There's no anger directed outward in the poem.",d:"The branches don't contain literal writing."},
+  28:{b:"Correct — laughing at her ruined garden shows acceptance and resilience.",a:"If denial, the poem wouldn't hold her up as an example to learn from.",c:"She's laughing at her own garden, not anyone else's.",d:"She 'surveys' her garden — she sees clearly."},
+  29:{d:"Correct — it's a vivid sensory picture (imagery) AND a comparison of cages to question marks (metaphor).",a:"There's no 'like' or 'as,' so not simile.",b:"Personification would mean human traits given to the cages — not quite.",c:"Alliteration isn't the dominant device here."},
+  30:{a:"Correct — 'patience of something that has already forgiven the wind' is exactly the attitude the speaker wants to learn.",b:"There's no anger toward nature.",c:"Yes, the dog is literal too — but its function in the poem is symbolic.",d:"The dog parallels, not contrasts with, the neighbor."},
+  31:{d:"Correct — 'how to greet what is broken / not as a thief in the house.' The thief view is rejected.",a:"Brokenness as teacher is implicit, not rejected.",b:"That's the view the speaker accepts.",c:"Laughter is the model, not what's rejected."},
+  32:{c:"Correct — setting a table among wreckage means making a meaningful life despite loss.",a:"Too literal — no party is planned.",b:"Cleaning up isn't the focus; making a life is.",d:"Anger isn't the tone."},
+  33:{b:"Correct — 'and mean it' adds the weight: anyone can say 'morning,' but accepting it sincerely is the work.",a:"The poem opens 'the morning arrives' — it is morning.",c:"Time isn't the focus.",d:"It's not about morning's beauty."},
+  34:{a:"Correct — quiet reflection ('I want to learn this') and hopeful resolution combine for a contemplative, hopeful tone.",b:"There's no bitterness — the laugh sets a hopeful note.",c:"It's not lighthearted — the imagery (bruised, scattered) is serious.",d:"There's no anger or accusation."},
+  35:{c:"Correct — the central message: meet what is broken with openness, not resentment. Resilience as practice.",a:"The poem doesn't dwell on fear of storms.",b:"Gardens are an image, not the message.",d:"The dog is one image, not the central argument."}
+};
+
+const totalQuestions=document.querySelectorAll('#exam .question').length;
+document.getElementById('exam-total').textContent=totalQuestions;
+
+function updateScore(){
+  const correct=document.querySelectorAll('#exam .options li.correct').length;
+  document.getElementById('exam-score').textContent=correct;
+  const pct=Math.round(correct/totalQuestions*100);
+  document.getElementById('exam-progress').style.width=pct+'%';
+  document.getElementById('exam-percent').textContent=pct+'%';
+}
+
+document.querySelectorAll('#exam .question').forEach((q,idx)=>{
+  const correctVal=q.dataset.correct;
+  const qNum=idx+1;
+  q.querySelectorAll('.options li').forEach(opt=>{
+    opt.addEventListener('click',()=>{
+      if(q.querySelector('.options li.correct, .options li.incorrect'))return;
+      const chosen=opt.dataset.val;
+      const fb=q.querySelector('.feedback');
+      if(chosen===correctVal){
+        opt.classList.add('correct');
+        fb.className='feedback show correct';
+        fb.textContent=explanations[qNum][chosen];
+      }else{
+        opt.classList.add('incorrect');
+        q.querySelector('.options li[data-val="'+correctVal+'"]').classList.add('correct');
+        fb.className='feedback show incorrect';
+        fb.textContent=explanations[qNum][chosen]+" (Correct answer shown.)";
+      }
+      updateScore();
+    });
+  });
+});
+
+document.getElementById('reset-exam').addEventListener('click',()=>{
+  document.querySelectorAll('#exam .options li').forEach(li=>{li.classList.remove('correct','incorrect','selected')});
+  document.querySelectorAll('#exam .feedback').forEach(fb=>{fb.className='feedback';fb.textContent=''});
+  document.getElementById('summary-card').style.display='none';
+  updateScore();
+});
+
+document.getElementById('show-summary').addEventListener('click',()=>{
+  const sections=[
+    {name:'Prose #1: "The Last Bus Home"',start:1,end:10},
+    {name:'Prose #2: "The Algorithm Knows"',start:11,end:20},
+    {name:'Visual/Media: Library Poster',start:21,end:25},
+    {name:'Poetry: "After the Storm"',start:26,end:35}
+  ];
+  let html='<div class="card"><h3 style="margin-top:0">Score Breakdown by Section</h3><table><tr><th>Section</th><th>Correct</th><th>Total</th><th>%</th></tr>';
+  let totalCorrect=0,totalAnswered=0;
+  sections.forEach(sec=>{
+    let correct=0,answered=0;
+    for(let i=sec.start;i<=sec.end;i++){
+      const q=document.querySelectorAll('#exam .question')[i-1];
+      if(q.querySelector('.options li.correct, .options li.incorrect'))answered++;
+      if(q.querySelector('.options li.correct')&&!q.querySelector('.options li.incorrect'))correct++;
+      else if(q.querySelector('.options li.correct')&&q.querySelector('.options li.incorrect')){/* user got wrong, reveal shown */}
+    }
+    // Recount: a correct answer means the user clicked the right one (no incorrect on that question)
+    correct=0;
+    for(let i=sec.start;i<=sec.end;i++){
+      const q=document.querySelectorAll('#exam .question')[i-1];
+      if(q.querySelector('.options li.incorrect'))continue;
+      if(q.querySelector('.options li.correct'))correct++;
+    }
+    const total=sec.end-sec.start+1;
+    const pct=answered>0?Math.round(correct/total*100):0;
+    html+=`<tr><td>${sec.name}</td><td>${correct}</td><td>${total}</td><td>${pct}%</td></tr>`;
+    totalCorrect+=correct;
+    totalAnswered+=answered;
+  });
+  const overallPct=Math.round(totalCorrect/35*100);
+  html+=`<tr style="font-weight:bold;background:#fff8dc"><td>OVERALL</td><td>${totalCorrect}</td><td>35</td><td>${overallPct}%</td></tr>`;
+  html+='</table>';
+  if(totalAnswered<35)html+=`<p style="margin-top:10px;color:var(--muted);font-size:.9rem">You've answered ${totalAnswered} of 35 questions. Finish for a complete picture.</p>`;
+  html+='</div>';
+  document.getElementById('summary-card').innerHTML=html;
+  document.getElementById('summary-card').style.display='block';
+  document.getElementById('summary-card').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+
+const essayText=document.getElementById('essay-text');
+const wordCountEl=document.getElementById('word-count');
+essayText.addEventListener('input',()=>{
+  const words=essayText.value.trim().split(/\s+/).filter(w=>w.length>0).length;
+  wordCountEl.textContent=words;
+});
+
+const scores={ideas:0,org:0,lang:0,conv:0};
+document.querySelectorAll('.score-buttons').forEach(group=>{
+  const criterion=group.dataset.criterion;
+  group.querySelectorAll('.score-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      group.querySelectorAll('.score-btn').forEach(b=>b.classList.remove('selected'));
+      btn.classList.add('selected');
+      scores[criterion]=parseInt(btn.dataset.score);
+      updateEssayScore();
+    });
+  });
+});
+function updateEssayScore(){
+  const total=scores.ideas*2+scores.org*2+scores.lang+scores.conv;
+  if(scores.ideas&&scores.org&&scores.lang&&scores.conv){
+    document.getElementById('essay-score-display').style.display='block';
+    document.getElementById('essay-final').textContent=total;
+    document.getElementById('essay-percent').textContent=Math.round(total/24*100)+'%';
+  }
+}
+</script>
+</body>
+</html>
